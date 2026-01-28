@@ -1,0 +1,243 @@
+╔══════════════════════════════════════════════════════════════════╗
+║         GMAIL STATS - DOCKER CONTAINER SETUP COMPLETE            ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🐳 CONTAINER IMAGE READY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Dockerfile - Container definition
+✓ docker-compose.yml - Multi-container orchestration
+✓ docker-entrypoint.sh - Startup script
+✓ gmail-stats-cron - Nightly schedule (2 AM UTC)
+✓ .dockerignore - Optimized build
+✓ Makefile - Convenient commands
+✓ DOCKER_README.md - Complete documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK START (3 STEPS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  Copy Gmail credentials:
+
+    cp /path/to/credentials.json credentials/
+
+    # If you have an OAuth token already:
+    cp /path/to/token.json credentials/
+
+2️⃣  Edit docker-compose.yml with a secure database password:
+
+    # Change this line:
+    POSTGRES_PASSWORD: changeme
+    DB_PASSWORD: changeme
+
+3️⃣  Start everything:
+
+    docker-compose up -d
+
+Done! The scraper will run automatically every night at 2 AM UTC.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 USING MAKEFILE (RECOMMENDED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Setup:
+    make setup              # Create directories
+
+Start/Stop:
+    make up                 # Start containers
+    make down               # Stop containers
+    make restart            # Restart containers
+
+Operations:
+    make scrape             # Run manual scrape
+    make stats              # View statistics
+    make analyze            # Generate CSV reports
+    make logs               # View live logs
+
+Database:
+    make db                 # Open database shell
+    make migrate            # Run migration
+    make backup-db          # Backup database
+    make restore-db         # Restore from backup
+
+Help:
+    make help               # Show all commands
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 KEY FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Automated nightly scraping at 2 AM UTC
+✓ PostgreSQL database included (via Docker Compose)
+✓ Persistent storage for credentials and logs
+✓ Automatic database initialization
+✓ Health checks and restart policies
+✓ Easy manual scraping anytime
+✓ Volume mounts for data persistence
+✓ Production-ready configuration
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️  CONFIGURATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cron Schedule:
+    Default: 0 2 * * * (2 AM UTC daily)
+    File: gmail-stats-cron
+
+    Examples:
+    - Every 6 hours:    0 */6 * * *
+    - Every midnight:   0 0 * * *
+    - Every Monday 3AM: 0 3 * * 1
+
+Timezone:
+    Edit docker-compose.yml:
+    - TZ=America/New_York
+    - TZ=Europe/London
+    - TZ=Asia/Tokyo
+
+Database:
+    Host: postgres (internal)
+    Port: 5432
+    Name: gmail_stats
+    User: postgres
+    Pass: Set in docker-compose.yml
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 DIRECTORY STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+gmail-stats/
+├── Dockerfile              # Container image definition
+├── docker-compose.yml      # Multi-container setup
+├── docker-entrypoint.sh    # Startup script
+├── gmail-stats-cron        # Cron schedule
+├── Makefile                # Convenience commands
+├── DOCKER_README.md        # Full documentation
+│
+├── credentials/            # Mount point for credentials
+│   ├── credentials.json    # Gmail OAuth (you provide)
+│   └── token.json          # OAuth token (auto-created)
+│
+├── logs/                   # Application logs
+│   └── scrape.log          # Scrape operation logs
+│
+└── backups/                # Database backups
+    └── backup-*.sql.gz     # Timestamped backups
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 MONITORING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check status:
+    docker-compose ps
+    make status
+
+View logs:
+    docker-compose logs -f
+    make logs
+    tail -f logs/scrape.log
+
+Database queries:
+    make db
+    # Then run SQL queries
+
+Container shell:
+    make shell
+    # Opens bash in container
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 OAUTH AUTHENTICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+First time setup (if no token.json):
+
+Option A - Local authentication (recommended):
+    1. Run locally first: python main.py scrape 'in:inbox' 10
+    2. Complete OAuth in browser
+    3. Copy token: cp token.json credentials/
+    4. Start Docker: make up
+
+Option B - Container authentication:
+    1. Run: docker-compose run --rm gmail-scraper python main.py scrape
+    2. Copy URL shown in error
+    3. Open URL in browser
+    4. Complete OAuth flow
+    5. Token saved to credentials/ volume
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛠️  COMMON OPERATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Manual scrape:
+    make scrape
+    # Or: docker-compose exec gmail-scraper python main.py scrape
+
+Scrape with filter:
+    docker-compose exec gmail-scraper python main.py scrape 'in:inbox'
+
+View statistics:
+    make stats
+
+Generate analysis:
+    make analyze
+    # CSV files in logs/
+
+Run migration:
+    make migrate
+
+Backup database:
+    make backup-db
+
+Access database:
+    make db
+
+Update code:
+    make rebuild
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 PRODUCTION DEPLOYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For production use:
+
+1. Use external PostgreSQL database
+2. Set secure passwords via Docker secrets
+3. Add resource limits
+4. Configure log rotation
+5. Set up monitoring/alerts
+6. Use specific version tags (not latest)
+7. Enable automatic restarts
+
+See DOCKER_README.md for detailed production setup.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full documentation:  DOCKER_README.md
+Quick reference:     make help
+Main README:         README.md
+Gmail setup:         CREDENTIALS_SETUP.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ READY TO DEPLOY!
+
+Next steps:
+1. Copy credentials.json to credentials/
+2. Update database password in docker-compose.yml
+3. Run: docker-compose up -d
+
+Your Gmail stats will be automatically collected every night!
+
+╚══════════════════════════════════════════════════════════════════╝

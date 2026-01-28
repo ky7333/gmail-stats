@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Credentials - should be mounted as volumes
+credentials.json
+token.json
+credentials/
+
+# Environment
+.env
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# CSV exports
+*.csv
+
+# Documentation (optional, remove if you want docs in image)
+*.md
+!README.md
+
+# Other
+.dockerignore
+docker-compose.yml

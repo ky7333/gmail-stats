@@ -1,0 +1,5 @@
+# Run Gmail stats scraper every night at 2 AM UTC
+# Format: minute hour day month dayofweek command
+0 2 * * * root cd /app && /usr/local/bin/python main.py scrape >> /app/logs/scrape.log 2>&1
+
+# Empty line required at end of cron file

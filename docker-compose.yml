@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: gmail-stats-db
+    environment:
+      POSTGRES_DB: gmail_stats
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  gmail-scraper:
+    # Option 1: Build locally
+    build: .
+
+    # Option 2: Use pre-built image from GitHub Container Registry
+    # See docs/DOCKER_README.md and .github/GITHUB_ACTIONS.md for details
+    # Uncomment the line below and comment out 'build: .' above
+    # image: ghcr.io/YOUR_GITHUB_USERNAME/gmail-stats:latest
+
+    container_name: gmail-stats-scraper
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=gmail_stats
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-changeme}
+      - GMAIL_CREDENTIALS_FILE=/app/credentials/credentials.json
+      - RUN_ON_STARTUP=${RUN_ON_STARTUP:-false}
+      - CRON_SCHEDULE=0 2 * * *
+      - TZ=${TZ:-UTC}
+    volumes:
+      # Mount credentials directory
+      - ./credentials:/app/credentials
+      # Persist logs
+      - ./logs:/app/logs
+      # Optional: mount .env if you prefer
+      # - ./.env:/app/.env:ro
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: gmail-stats-network
